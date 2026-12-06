@@ -998,8 +998,9 @@
         <strong>The Croupier</strong> is candidate sourcing where dedicated AI agents evaluate talent pools. Ask for a role in plain English, and your private model searches LinkedIn, ranks profiles, and deals back a scored verdict.
       </p>
 
+      <div class="hero-proof" style="display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--bento-yellow);border:1.5px solid var(--border-ink);border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600;margin:-12px auto 28px;"><span>LinkedIn Recruiter: $9,000 / seat / year</span><span style="opacity:.5">&rarr;</span><span>The Croupier: from $149 / month</span></div>
       <div class="hero-cta-group">
-        <button class="btn-pill-primary" onclick="goToPricing()">
+        <button class="btn-pill-primary" onclick="startFreeTrial('growth')">
           Start your 3-day trial
         </button>
         <a class="add-to-slack-link" href="https://croupier-slack-bot.onrender.com/slack/install" data-slack-cta="hero-button">
@@ -2309,6 +2310,64 @@
     }
   });
 
+  /* ── GA4 EVENT TRACKING ──
+     Measures real visitors vs. scanners/bots and the signup funnel.
+     Mark these as key events in GA4 Admin > Events:
+     trial_signup_complete, generate_lead, human_interaction, add_to_slack_click */
+  function track(name, params) {
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+  }
+
+  (function () {
+    // 1) human_interaction: fires once per page load on the first real
+    //    pointer / key / scroll / touch. Email link scanners and most bots
+    //    never produce this, so it separates people from noise.
+    const humanEvents = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+    let humanFired = false;
+    function markHuman() {
+      if (humanFired) return;
+      humanFired = true;
+      track('human_interaction');
+      humanEvents.forEach(function (ev) { window.removeEventListener(ev, markHuman, { capture: true }); });
+    }
+    humanEvents.forEach(function (ev) {
+      window.addEventListener(ev, markHuman, { capture: true, passive: true });
+    });
+
+    // 2) cta_click: every button/CTA with its text and where it sits.
+    //    (Add to Slack buttons keep their own add_to_slack_click event.)
+    document.addEventListener('click', function (e) {
+      const el = e.target.closest('.btn-pill-primary, .btn-pill-outline, .nav-btn-black, .btn-price, .btn-sm-ink, .btn-sm-outline, .learn-more-pill, a[href^="mailto:"]');
+      if (!el || el.closest('[data-slack-cta]')) return;
+      const section = el.closest('section[id], .page');
+      track('cta_click', {
+        cta_text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+        cta_location: section ? (section.id || 'page') : 'nav',
+        cta_type: (el.tagName === 'A' && el.getAttribute('href').indexOf('mailto:') === 0) ? 'email' : 'button'
+      });
+    }, true);
+
+    // 3) pricing_view: pricing section actually scrolled into view (once).
+    const pricing = document.getElementById('pricing-section');
+    if (pricing && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) {
+          track('pricing_view');
+          io.disconnect();
+        }
+      }, { threshold: 0.25 });
+      io.observe(pricing);
+    }
+
+    // 4) virtual_page_view: the site swaps pages with JS, so GA never sees
+    //    home -> croupier -> pricing. This makes that path measurable.
+    const originalShowPage = showPage;
+    showPage = function (id) {
+      originalShowPage(id);
+      track('virtual_page_view', { page_id: id });
+    };
+  })();
+
   /* ── TOAST FEEDBACK ENGINE ── */
   function showToast(msg) {
     let t = document.getElementById('global-toast');
@@ -2422,6 +2481,7 @@
      just emailed to them, so this confirms where to find it rather than
      silently unlocking the console with a token they haven't seen. */
   function startFreeTrial(plan) {
+    track('trial_signup_start', { plan: plan });
     const modal = document.createElement('div');
     modal.id = 'trial-modal';
     modal.style.cssText = 'position:fixed;inset:0;background:rgba(24,24,27,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px);';
@@ -2468,12 +2528,16 @@
       closeLoading();
       if (d.success && d.token) {
         localStorage.setItem('fidmarkToken', d.token);
+        track('trial_signup_complete', { plan: plan });
+        track('generate_lead', { currency: 'USD', value: 0, plan: plan });
         showCheckEmailModal(email);
       } else {
+        track('trial_signup_error', { reason: 'api' });
         alert(d.error || 'Could not start your trial. Please try again or contact sales@asqsys.com');
       }
     } catch (e) {
       closeLoading();
+      track('trial_signup_error', { reason: 'network' });
       alert('Error starting trial. Please contact sales@asqsys.com');
     }
   }
@@ -2507,14 +2571,16 @@
   // the "skip trial, subscribe now" links on pricing cards and by the
   // dashboard's "Upgrade now" button once a free trial is running.
   const PLAN_TO_PRICE_ID = {
-    starter: 'price_1T5UQDRvu0Wlomst6OcHgx2m',
-    growth: 'price_1T5aQfRvu0WlomstC3m4OFns',
+    starter: 'price_1UX48URvu0WlomstX2x4pkZ2',
+    growth: 'price_1UX44zRvu0Wlomstkg2vu6HD',
+    scale: 'price_1UX448Rvu0Wlomsthz9RrDrE',
     enterprise: 'price_1T9UO1Rvu0WlomstDwHIdo8B'
   };
 
   /* ── STRIPE CHECKOUT ── */
   async function openStripeCheckout(product) {
     try {
+      track('begin_checkout', { plan_price_id: product });
       showLoading('Creating secure session...');
       const r = await fetch(`${WORKER_URL}/api/create-checkout`, {
         method:'POST',
@@ -2547,6 +2613,7 @@
       closeLoading();
       if (result.valid) {
         localStorage.setItem('fidmarkToken', token);
+        track('console_unlock', { product: product });
         showDashboard(product, token);
       } else {
         alert(result.message || 'Invalid access token. Please check format (DEALERS/TRIAL-XXXXXX)');
