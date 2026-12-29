@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VRHKCJP1ZX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VRHKCJP1ZX');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F5F0">
+  <title>Terms of Service — Fidmark</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%2309090B' stroke='%23a855f7' stroke-width='3'/%3E%3Cpath d='M11 20.5 L17.5 27 L29 13.5' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════
+     FLOWING WAVE BACKGROUND CANVAS
+══════════════════════════════════════ -->
+<canvas id="waveCanvas"></canvas>
+
+<!-- ══════════════════════════════════════
+     FLOATING PILL NAVBAR
+══════════════════════════════════════ -->
+<div class="nav-wrapper">
+  <nav class="nav-pill-bar">
+    <div class="nav-brand" onclick="showPage('home')">
+      <!-- Black & White Fidmark Checkmark Icon -->
+      <div class="brand-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4.5 12 9.5 17 19.5 7"></polyline>
+        </svg>
+      </div>
+      <span class="nav-brand-text">fidmark</span>
+      <span class="nav-tool-tag">The Croupier</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html#services" class="nav-link">Services</a>
+      <a href="why-us.html" class="nav-link">Why Us</a>
+      <a href="croupier.html" class="nav-link">The Croupier</a>
+      <a href="index.html#bento-features" class="nav-link">Capabilities</a>
+      <a href="index.html#ats-section" class="nav-link">ATS Sync</a>
+      <a href="index.html#slack-section" class="nav-link">Slack</a>
+      <a href="index.html#asqsys-partner" class="nav-link">Infrastructure</a>
+      <a href="index.html#comparison-matrix" class="nav-link">Comparison</a>
+    </div>
+    <button class="nav-btn-black" onclick="goToPricing()">Dashboard</button>
+  </nav>
+</div>
+
+<div id="terms" class="page active">
+  <div class="content-container" style="padding-top: 100px; max-width: 680px;">
+    <h1 class="section-title">Terms of Service</h1>
+    <p class="section-lead" style="margin-bottom: 24px;">By using Fidmark services, you agree to these terms.</p>
+
+    <div style="font-size: 14.5px; color: var(--ink-secondary); line-height: 1.8; display: flex; flex-direction: column; gap: 20px;">
+      <div>
+        <h3 style="color: var(--ink-primary); font-family: var(--font-serif); font-size: 19px; font-weight: 600; margin-bottom: 6px;">Acceptable Use</h3>
+        <p>You may use our platform only for legitimate recruitment and talent acquisition purposes. Candidate data sourced through the platform may only be used for professional outreach relevant to open roles.</p>
+      </div>
+
+      <div>
+        <h3 style="color: var(--ink-primary); font-family: var(--font-serif); font-size: 19px; font-weight: 600; margin-bottom: 6px;">Subscriptions</h3>
+        <p>Subscriptions renew automatically. Every plan starts with a free trial — no card required — that runs until 1,000 candidates are evaluated or 3 days pass, whichever comes first. Your account locks at that point until you subscribe to a paid plan, which requires billing details via Stripe. Cancellations on a paid subscription take effect at the end of the current billing period.</p>
+      </div>
+
+      <div>
+        <h3 style="color: var(--ink-primary); font-family: var(--font-serif); font-size: 19px; font-weight: 600; margin-bottom: 6px;">Contact</h3>
+        <p>Questions? <a href="mailto:sales@asqsys.com" style="color: var(--ink-primary); text-decoration: underline; font-weight: 600;">sales@asqsys.com</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/site.js"></script>
+
+<!-- Vercel Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+</body>
+</html>
