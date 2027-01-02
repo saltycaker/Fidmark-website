@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VRHKCJP1ZX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VRHKCJP1ZX');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F7F5F0">
+  <title>Why Us — Fidmark</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%2309090B' stroke='%23a855f7' stroke-width='3'/%3E%3Cpath d='M11 20.5 L17.5 27 L29 13.5' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════
+     FLOWING WAVE BACKGROUND CANVAS
+══════════════════════════════════════ -->
+<canvas id="waveCanvas"></canvas>
+
+<!-- ══════════════════════════════════════
+     FLOATING PILL NAVBAR
+══════════════════════════════════════ -->
+<div class="nav-wrapper">
+  <nav class="nav-pill-bar">
+    <div class="nav-brand" onclick="showPage('home')">
+      <!-- Black & White Fidmark Checkmark Icon -->
+      <div class="brand-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4.5 12 9.5 17 19.5 7"></polyline>
+        </svg>
+      </div>
+      <span class="nav-brand-text">fidmark</span>
+      <span class="nav-tool-tag">The Croupier</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html#services" class="nav-link">Services</a>
+      <a href="why-us.html" class="nav-link">Why Us</a>
+      <a href="croupier.html" class="nav-link">The Croupier</a>
+      <a href="index.html#bento-features" class="nav-link">Capabilities</a>
+      <a href="index.html#ats-section" class="nav-link">ATS Sync</a>
+      <a href="index.html#slack-section" class="nav-link">Slack</a>
+      <a href="index.html#asqsys-partner" class="nav-link">Infrastructure</a>
+      <a href="index.html#comparison-matrix" class="nav-link">Comparison</a>
+    </div>
+    <button class="nav-btn-black" onclick="goToPricing()">Dashboard</button>
+  </nav>
+</div>
+
+<div id="why-us" class="page active">
+  <div class="content-container" style="padding-top: 100px;">
+    <span class="section-eyebrow">Why Fidmark</span>
+    <h1 class="section-title">LinkedIn Recruiter hasn't changed in a decade.<br>The talent market has.</h1>
+    <p class="section-lead">Manual sourcing burns hours. Fidmark automates the evaluation loop with The Croupier so your team only interviews candidates with verified match rationale.</p>
+
+    <div class="compare-grid" style="margin-top: 40px;">
+      <div class="comp-card">
+        <div class="comp-title">The Old Way</div>
+        <div class="comp-sub">Manual Boolean Sourcing</div>
+        <ul class="comp-list">
+          <li>
+            <span class="comp-icon pass">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </span>
+            <span>Post a job and wait 2 weeks for inbound applications to trickle in</span>
+          </li>
+          <li>
+            <span class="comp-icon pass">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </span>
+            <span>Spend 3 days manually scrolling and reading unstructured candidate profiles</span>
+          </li>
+          <li>
+            <span class="comp-icon pass">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </span>
+            <span>Send 40 cold InMails with low response rates and zero reasoning alignment</span>
+          </li>
+          <li>
+            <span class="comp-icon pass">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </span>
+            <span>Pay $9,000/year per seat for legacy multi-tenant search engines</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="comp-card highlight">
+        <div class="comp-title">The Croupier</div>
+        <div class="comp-sub">Autonomous Evaluation</div>
+        <ul class="comp-list">
+          <li>
+            <span class="comp-icon hire">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>One search. Under 60 seconds. Scored candidate shortlists with structured rationale</span>
+          </li>
+          <li>
+            <span class="comp-icon hire">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Your searches and talent notes stay scoped to your account, never pooled with other customers</span>
+          </li>
+          <li>
+            <span class="comp-icon hire">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Clear Hire, Maybe, or Pass verdicts with written reasoning your team can check and challenge</span>
+          </li>
+          <li>
+            <span class="comp-icon hire">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span>Flexible plans start at $149/mo, with a free 3-day trial and no card required</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Fidmark.</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/site.js"></script>
+
+<!-- Vercel Analytics -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
+</body>
+</html>
